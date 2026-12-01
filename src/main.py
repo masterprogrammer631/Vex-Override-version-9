@@ -222,7 +222,7 @@ def blue2_auton():
         drivetrain.drive_for(REVERSE, 6, INCHES)
         lift_up()
         claw_up()
-        drivetrain.turn_for(RIGHT, 70, DEGREES)
+        drivetrain.turn_for(RIGHT, 35, DEGREES)
         drivetrain.drive_for(FORWARD, 18, INCHES)
         lift_down()
         claw_open()
