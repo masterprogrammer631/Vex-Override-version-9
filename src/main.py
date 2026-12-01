@@ -14,7 +14,7 @@ controller_1 = Controller()
 # instantiate motors and groups
 left_motor_a = Motor(Ports.PORT1, GearSetting.RATIO_6_1, True)
 left_motor_b = Motor(Ports.PORT12, GearSetting.RATIO_6_1, True)
-right_motor_a = Motor(Ports.PORT4, GearSetting.RATIO_6_1, False)
+right_motor_a = Motor(Ports.PORT2, GearSetting.RATIO_6_1, False)
 right_motor_b = Motor(Ports.PORT5, GearSetting.RATIO_6_1, False)
 left_lift_motor = Motor(Ports.PORT7, GearSetting.RATIO_36_1, True)
 right_lift_motor = Motor(Ports.PORT8, GearSetting.RATIO_36_1)
@@ -32,7 +32,7 @@ optical_sensor = Optical(Ports.PORT15)
 # instantiate Smart drivetrain for autonomous
 drivetrain = SmartDrive(left_drive, right_drive, imu, 83, 292, 330, MM, 2.33)
 # global variables
-selected_autonomous = 1 # 1 = Red 1, 2 = Red 2, 3 = Blue 1, 4 = Blue 2, 5 = Skills
+selected_autonomous = 2 # 1 = Red 1, 2 = Red 2, 3 = Blue 1, 4 = Blue 2, 5 = Skills
 # AI Vision Override constants
 OBJECT = 0
 TAG = 1
@@ -168,7 +168,7 @@ def red1_auton():
     # score preload pin in red goal #2
     lift_up()
     claw_up()
-    drivetrain.turn_for(RIGHT, 195, DEGREES)
+    drivetrain.turn_for(RIGHT, 190, DEGREES)
     drivetrain.drive_for(FORWARD, 18, INCHES)
     lift_down()
     claw_open()
@@ -185,8 +185,14 @@ def red1_auton():
     claw_open()
 
 def red2_auton():
-    # TODO: code quadrant 2
-    pass
+    flip_toggle(Color.RED)
+    drivetrain.drive_for(REVERSE, 6, INCHES)
+    lift_up()
+    claw_up()
+    drivetrain.turn_for(RIGHT, 70, DEGREES)
+    drivetrain.drive_for(FORWARD, 18, INCHES)
+    lift_down()
+    claw_open()
 
 def blue1_auton():
     # flip toggle to blue
@@ -212,8 +218,14 @@ def blue1_auton():
     claw_open()
 
 def blue2_auton():
-    # TODO: code quadrant 2
-    pass
+        flip_toggle(Color.BLUE)
+        drivetrain.drive_for(REVERSE, 6, INCHES)
+        lift_up()
+        claw_up()
+        drivetrain.turn_for(RIGHT, 70, DEGREES)
+        drivetrain.drive_for(FORWARD, 18, INCHES)
+        lift_down()
+        claw_open()
 
 def skills(pin_count):
     if pin_count == 0:
@@ -230,9 +242,9 @@ def user_control():
         # add a deadband to controller joysticks
         horizontal = controller_1.axis1.position()
         vertical = controller_1.axis3.position()
-        if abs(horizontal) < 5:
+        if abs(horizontal) < 7:
             horizontal = 0
-        if abs(vertical) < 5:
+        if abs(vertical) < 7:
             vertical = 0
         # move drivetrain according to joystick positions
         left_drive.spin(FORWARD, vertical + horizontal, PERCENT)
